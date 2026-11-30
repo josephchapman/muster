@@ -1,0 +1,73 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: telegraf-weather-historical
+  namespace: observability
+spec:
+  backoffLimit: 20
+  template:
+    spec:
+      restartPolicy: OnFailure
+      volumes:
+      - name: telegraf-weather-historical
+        configMap:
+          name: telegraf-weather-historical
+      - name: env-vol
+        emptyDir: {}
+      initContainers:
+      - name: init-env
+        image: alpine:latest
+        imagePullPolicy: Always
+        command:
+        - sh
+        - -c
+        - |
+          echo "TODAY='$(date +%F)'" > /shared/config.env
+          echo "TWO_YEARS_AGO='$(date -d @$(( $(date +%s) - 63072000 )) +%F)'" >> /shared/config.env
+          sleep 1800
+        resources: {}
+        volumeMounts:
+        - name: env-vol
+          mountPath: /shared
+      containers:
+      - name: telegraf-weather-historical
+        image: telegraf:1.40-alpine
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: TODAY
+          valueFrom:
+            fileKeyRef:
+              key: TODAY
+              optional: false
+              path: config.env
+              volumeName: env-vol
+        - name: TWO_YEARS_AGO
+          valueFrom:
+            fileKeyRef:
+              key: TWO_YEARS_AGO
+              optional: false
+              path: config.env
+              volumeName: env-vol
+        - name: INFLUX_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token.txt
+              name: influxdb3
+        envFrom:
+        - secretRef:
+            name: telegraf-env
+        args:
+        - --config
+        - /etc/telegraf/telegraf.d/weather-historical.conf
+        - --once
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        volumeMounts:
+        - name: telegraf-weather-historical
+          mountPath: /etc/telegraf/telegraf.d/
