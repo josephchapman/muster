@@ -6,6 +6,6 @@ metadata:
 manifests:
   kustomize:
     paths:
-      - observability
+      - .
 deploy:
   kubectl: {}

@@ -17,6 +17,7 @@
   },
   "features": {
     "./src/000_utils/": {},
+    "./src/argo_workflows/": {},
     "./src/argocd_cli/": {},
     "./src/docker/": {},
     "./src/kubectl/": {},

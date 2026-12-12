@@ -1,0 +1,42 @@
+---
+apiVersion: helm.crossplane.io/v1beta1
+kind: Release
+metadata:
+  name: argo-workflows
+  namespace: dag
+spec:
+  providerConfigRef:
+    name: provider-helm
+  forProvider:
+    chart:
+      name: argo-workflows
+      repository: https://argoproj.github.io/argo-helm
+      version: "2.0.20"
+    namespace: dag
+    skipCreateNamespace: false
+    values:
+      server: 
+        enabled: true
+        authModes:
+          - server
+        extraEnv:
+          - name: FIRST_TIME_USER_MODAL
+            value: "false"
+          - name: NEW_VERSION_MODAL
+            value: "false"
+          - name: FEEDBACK_MODAL
+            value: "false"
+        ingress:
+          enabled: true
+          ingressClassName: traefik
+          annotations:
+            cert-manager.io/cluster-issuer: muster-ca
+            cert-manager.io/common-name: grafana.local
+            cert-manager.io/subject-organizations: Muster
+            cert-manager.io/subject-organizationalunits: Tech
+          hosts:
+            - argo-workflows.local
+          tls:
+            - hosts:
+                - argo-workflows.local
+              secretName: argo-workflows-tls
