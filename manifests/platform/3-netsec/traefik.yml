@@ -23,13 +23,12 @@ spec:
         kubernetesIngress:
           enabled: true
           ingressClass: traefik
-      service:
-        type: LoadBalancer
-      ports:
-        web:
-          http:
-            redirections:
-              entryPoint:
-                to: websecure
-                scheme: https
-                permanent: true
+        kubernetesGateway:
+          enabled: true
+        kubernetesCRD:
+          enabled: false
+      gatewayClass:
+        enabled: true
+        name: traefik
+      gateway:
+        enabled: false # create a Gateway for each service
