@@ -4,5 +4,4 @@ kind: Kustomization
 resources:
   - telegraf-weather.yml
   - telegraf-weather-historical.yml
-  - job.yml
   - grafana-dash-weather.yml
