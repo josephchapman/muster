@@ -11,7 +11,7 @@ spec:
     chart:
       name: traefik
       repository: https://traefik.github.io/charts
-      version: "42.2.0"
+      version: "43.3.0"
     namespace: netsec
     skipCreateNamespace: true
     values:

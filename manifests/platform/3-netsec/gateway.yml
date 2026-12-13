@@ -1,0 +1,15 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: muster
+  namespace: netsec
+spec:
+  gatewayClassName: traefik
+  allowedListeners:
+    namespaces:
+      from: All
+  listeners:
+    - name: http-listener
+      protocol: HTTP
+      port: 8000

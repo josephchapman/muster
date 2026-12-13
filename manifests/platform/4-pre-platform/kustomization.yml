@@ -4,4 +4,5 @@ kind: Kustomization
 resources:
   - grafana-operator.yml
   - cluster-issuer.yml
-  - argocd-gateway-route.yml
+  - listenerset.yml
+  - httproutes.yml
