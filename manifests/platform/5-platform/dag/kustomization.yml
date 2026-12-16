@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - rbac.yml
   - argo-workflows.yml
+  - routing-argo-workflows.yml

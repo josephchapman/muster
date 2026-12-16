@@ -26,17 +26,3 @@ spec:
             value: "false"
           - name: FEEDBACK_MODAL
             value: "false"
-        ingress:
-          enabled: true
-          ingressClassName: traefik
-          annotations:
-            cert-manager.io/cluster-issuer: muster-ca
-            cert-manager.io/common-name: grafana.local
-            cert-manager.io/subject-organizations: Muster
-            cert-manager.io/subject-organizationalunits: Tech
-          hosts:
-            - argo-workflows.local
-          tls:
-            - hosts:
-                - argo-workflows.local
-              secretName: argo-workflows-tls

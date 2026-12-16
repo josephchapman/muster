@@ -7,3 +7,6 @@ resources:
   - telegraf-config.yml
   - grafana.yml
   - grafana-datasources.yml
+  - routing-grafana.yml
+  - routing-influxdb3-core.yml
+  - routing-influxdb3-ui.yml

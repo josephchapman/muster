@@ -129,26 +129,6 @@ spec:
         auth:
           adminToken:
             existingSecret: influxdb3
-      ingress:
-        enabled: true
-        host: influxdb3-core.local
-        className: traefik
-        http:
-          annotations:
-            cert-manager.io/cluster-issuer: muster-ca
-            cert-manager.io/common-name: influxdb3-core.local
-            cert-manager.io/subject-organizations: Muster
-            cert-manager.io/subject-organizationalunits: Tech
-        flight:
-          annotations:
-            cert-manager.io/cluster-issuer: muster-ca
-            cert-manager.io/common-name: influxdb3-core.local
-            cert-manager.io/subject-organizations: Muster
-            cert-manager.io/subject-organizationalunits: Tech
-        tls:
-          - hosts:
-              - influxdb3-core.local
-            secretName: influxdb3-core-tls
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -209,31 +189,3 @@ spec:
     protocol: TCP
   selector:
     app: influxdb3-explorer
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: influxdb3-explorer
-  namespace: observability
-  annotations:
-    cert-manager.io/cluster-issuer: muster-ca
-    cert-manager.io/common-name: influxdb3-ui.local
-    cert-manager.io/subject-organizations: Muster
-    cert-manager.io/subject-organizationalunits: Tech
-spec:
-  ingressClassName: traefik
-  rules:
-  - host: influxdb3-ui.local
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: influxdb3-explorer-service
-            port:
-              number: 8080
-  tls:
-    - hosts:
-        - influxdb3-ui.local
-      secretName: influxdb3-ui-tls

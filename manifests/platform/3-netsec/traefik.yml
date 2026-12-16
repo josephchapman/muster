@@ -15,18 +15,15 @@ spec:
     namespace: netsec
     skipCreateNamespace: true
     values:
-      ingressClass:
-        enabled: true
-        name: traefik
-        isDefaultClass: false
       providers:
         kubernetesIngress:
-          enabled: true
-          ingressClass: traefik
+          enabled: false
         kubernetesGateway:
           enabled: true
         kubernetesCRD:
           enabled: false
+      ingressClass:
+        enabled: false
       gatewayClass:
         enabled: true
         name: traefik

@@ -1,0 +1,75 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: argo-workflows
+  namespace: dag
+  annotations:
+    cert-manager.io/cluster-issuer: muster-ca
+    cert-manager.io/common-name: argo-workflows.local
+    cert-manager.io/subject-organizations: Muster
+    cert-manager.io/subject-organizationalunits: Tech
+spec:
+  parentRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: muster
+    namespace: netsec
+  listeners:
+    - name: web
+      protocol: HTTP
+      port: 8000
+      hostname: argo-workflows.local
+    - name: websecure
+      protocol: HTTPS
+      port: 8443
+      hostname: argo-workflows.local
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: argo-workflows-tls
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: argo-workflows
+  namespace: dag
+spec:
+  parentRefs:
+    - name: argo-workflows
+      namespace: dag
+      kind: ListenerSet
+      group: gateway.networking.k8s.io
+      sectionName: websecure
+  hostnames:
+    - argo-workflows.local
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: argo-workflows-server
+          port: 2746
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: argo-workflows-http-redirect
+  namespace: dag
+spec:
+  parentRefs:
+    - name: argo-workflows
+      namespace: dag
+      kind: ListenerSet
+      group: gateway.networking.k8s.io
+      sectionName: web
+  hostnames:
+    - argo-workflows.local
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301
