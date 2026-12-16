@@ -1,9 +1,4 @@
 ---
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: observability
----
 apiVersion: helm.crossplane.io/v1beta1
 kind: Release
 metadata:

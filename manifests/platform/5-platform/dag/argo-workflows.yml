@@ -13,7 +13,7 @@ spec:
       repository: https://argoproj.github.io/argo-helm
       version: "2.0.20"
     namespace: dag
-    skipCreateNamespace: false
+    skipCreateNamespace: true
     values:
       server: 
         enabled: true
