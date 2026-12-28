@@ -171,6 +171,7 @@ spec:
                   defaults:
                     displayName: ${__field.labels.location_name}
                     unit: celsius
+                    decimals: 0
                     min: -10
                     max: 50
                     thresholds:
@@ -285,6 +286,7 @@ spec:
                   defaults:
                     displayName: ${__field.labels.location_name}
                     unit: humidity
+                    decimals: 0
                     min: 0
                     max: 100
                     thresholds:
@@ -397,6 +399,7 @@ spec:
                   defaults:
                     displayName: ${__field.labels.location_name}
                     unit: pressurehpa
+                    decimals: 0
                     min: 985
                     max: 1040
                     thresholds:
@@ -501,6 +504,7 @@ spec:
                   defaults:
                     displayName: ${__field.labels.location_name}
                     unit: percent
+                    decimals: 0
                     min: 0
                     max: 100
                     thresholds:
@@ -601,6 +605,7 @@ spec:
                   defaults:
                     displayName: ${__field.labels.location_name}
                     unit: velocityknot
+                    decimals: 0
                     min: 0
                     max: 25
                     thresholds:
@@ -713,6 +718,7 @@ spec:
                   defaults:
                     displayName: ${__field.labels.location_name}
                     unit: lengthmm
+                    decimals: 1
                     min: 0
                     max: 10
                     thresholds:
